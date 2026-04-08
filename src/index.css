@@ -1,0 +1,197 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply font-sans text-white antialiased;
+    background-color: #0a1628;
+  }
+}
+
+/* ── Animated gradient backgrounds ── */
+
+@keyframes gradientShift {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+@keyframes gradientBreath {
+  0%,
+  100% {
+    background-position: 0% 0%;
+  }
+  25% {
+    background-position: 100% 0%;
+  }
+  50% {
+    background-position: 100% 100%;
+  }
+  75% {
+    background-position: 0% 100%;
+  }
+}
+
+@keyframes pulseGlow {
+  0%,
+  100% {
+    opacity: 0.4;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.7;
+    transform: scale(1.05);
+  }
+}
+
+@keyframes floatSlow {
+  0%,
+  100% {
+    transform: translateY(0px) translateX(0px);
+  }
+  33% {
+    transform: translateY(-12px) translateX(6px);
+  }
+  66% {
+    transform: translateY(6px) translateX(-8px);
+  }
+}
+
+@keyframes floatMedium {
+  0%,
+  100% {
+    transform: translateY(0px) translateX(0px);
+  }
+  50% {
+    transform: translateY(-18px) translateX(10px);
+  }
+}
+
+@keyframes borderGlow {
+  0%,
+  100% {
+    border-color: rgba(12, 147, 245, 0.3);
+    box-shadow: 0 0 20px rgba(12, 147, 245, 0.1);
+  }
+  50% {
+    border-color: rgba(12, 147, 245, 0.7);
+    box-shadow: 0 0 40px rgba(12, 147, 245, 0.3);
+  }
+}
+
+@keyframes dotPulse {
+  0%,
+  100% {
+    opacity: 0.3;
+    r: 3;
+  }
+  50% {
+    opacity: 1;
+    r: 5;
+  }
+}
+
+@keyframes scrollIndicator {
+  0%,
+  100% {
+    opacity: 0.4;
+    transform: translateY(0);
+  }
+  50% {
+    opacity: 1;
+    transform: translateY(8px);
+  }
+}
+
+/* ── Utility classes ── */
+
+@layer utilities {
+  .gradient-hero {
+    background: linear-gradient(135deg, #0a1628 0%, #0f2847 25%, #0a2040 50%, #061830 75%, #0a1628 100%);
+    background-size: 400% 400%;
+    animation: gradientShift 20s ease infinite;
+  }
+
+  .gradient-numbers {
+    background: linear-gradient(135deg, #0d1f3c 0%, #132d5e 25%, #0e2448 50%, #091a34 75%, #0d1f3c 100%);
+    background-size: 400% 400%;
+    animation: gradientShift 18s ease infinite;
+  }
+
+  .gradient-map {
+    background: linear-gradient(135deg, #071422 0%, #0c2a4a 25%, #0a2040 50%, #061830 75%, #071422 100%);
+    background-size: 400% 400%;
+    animation: gradientBreath 22s ease infinite;
+  }
+
+  .gradient-rhythm {
+    background: linear-gradient(135deg, #0a0f1a 0%, #111d33 25%, #0d1829 50%, #080e1a 75%, #0a0f1a 100%);
+    background-size: 400% 400%;
+    animation: gradientShift 16s ease infinite;
+  }
+
+  .gradient-savings {
+    background: linear-gradient(135deg, #0a1e30 0%, #0e3355 25%, #0b2545 50%, #071b30 75%, #0a1e30 100%);
+    background-size: 400% 400%;
+    animation: gradientBreath 20s ease infinite;
+  }
+
+  .gradient-profiles {
+    background: linear-gradient(135deg, #0f1a2e 0%, #162848 25%, #0f2040 50%, #0b1830 75%, #0f1a2e 100%);
+    background-size: 400% 400%;
+    animation: gradientShift 24s ease infinite;
+  }
+
+  .gradient-ai {
+    background: linear-gradient(135deg, #060d18 0%, #0a1a30 25%, #070f20 50%, #050b15 75%, #060d18 100%);
+    background-size: 400% 400%;
+    animation: gradientShift 15s ease infinite;
+  }
+
+  .gradient-teams {
+    background: linear-gradient(135deg, #0c1a2e 0%, #132d55 25%, #0e2445 50%, #091a34 75%, #0c1a2e 100%);
+    background-size: 400% 400%;
+    animation: gradientBreath 19s ease infinite;
+  }
+
+  .gradient-cta {
+    background: linear-gradient(135deg, #0a2040 0%, #0e3a6a 25%, #1050a0 50%, #0e3a6a 75%, #0a2040 100%);
+    background-size: 400% 400%;
+    animation: gradientShift 12s ease infinite;
+  }
+
+  .gradient-footer {
+    background: linear-gradient(180deg, #0a1628 0%, #060e1a 100%);
+  }
+
+  .animate-float-slow {
+    animation: floatSlow 8s ease-in-out infinite;
+  }
+
+  .animate-float-medium {
+    animation: floatMedium 6s ease-in-out infinite;
+  }
+
+  .animate-pulse-glow {
+    animation: pulseGlow 4s ease-in-out infinite;
+  }
+
+  .animate-border-glow {
+    animation: borderGlow 3s ease-in-out infinite;
+  }
+
+  .animate-scroll-indicator {
+    animation: scrollIndicator 2s ease-in-out infinite;
+  }
+}
